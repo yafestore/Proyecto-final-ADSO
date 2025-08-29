@@ -6,18 +6,8 @@ function App() {
   const [tareas, setTareas] = useState([
     {
       id: 1,
-      nombre: 'Aprender React',
-      estado: 'todo', //indev - done
-    },
-    {
-      id: 2,
-      nombre: 'Aprender Angular',
-      estado: 'todo',
-    },
-    {
-      id: 3,
-      nombre: 'Aprender Vue',
-      estado: 'indev',
+      nombre: 'Aprobar este proyecto',
+      estado: 'Mis Tareas', //indev - done
     },
   ])
 
@@ -25,7 +15,7 @@ function App() {
 
   const registrarTarea = () => {
     if (nuevaTarea.trim() === '') {
-      alert('Debes escribir el nombre de la tarea')
+      alert('No olvides agregar tu tarea')
       return
     }
     setTareas([
@@ -33,7 +23,7 @@ function App() {
       {
         id: tareas.length + 1,
         nombre: nuevaTarea,
-        estado: 'todo',
+        estado: 'Mis Tareas',
       },
     ])
     setNuevaTarea('')
@@ -85,15 +75,15 @@ function App() {
           }}>
           <StatusTareas
             tareas={tareas}
-            status='todo'
-            color={'#b0b0b0'}
+            status='Mis Tareas'
+            color={'#eb1f1fff'}
             handleDrop={handleDrop}
             handleDragOver={handleDragOver}
             handleDragStart={handleDragStart}
           />
           <StatusTareas
             tareas={tareas}
-            status='indev'
+            status='Pendiente'
             color={'#5653e4'}
             handleDrop={handleDrop}
             handleDragOver={handleDragOver}
@@ -101,7 +91,7 @@ function App() {
           />
           <StatusTareas
             tareas={tareas}
-            status='done'
+            status='Realizada'
             color={'#529e2c'}
             handleDrop={handleDrop}
             handleDragOver={handleDragOver}
